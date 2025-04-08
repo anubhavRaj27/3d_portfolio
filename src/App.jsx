@@ -1,10 +1,14 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter} from "react-router-dom";
 import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas} from "./components"
+import CustomCursor from "./components/CustomCursor";
+import { MobileProvider,useMobile } from "./components/context/MobileContext";
 
-const App = () => {
+const AppContent = () => {
+  const { isMobile } = useMobile();
+
   return (
-  <BrowserRouter>
     <div className="relative z-0 bg-primary">
+      {!isMobile && <CustomCursor />}
       <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
         <Navbar />
         <Hero />
@@ -18,7 +22,15 @@ const App = () => {
         <StarsCanvas />
       </div>
     </div>
-  </BrowserRouter>);
+  );
 };
+
+const App = () => (
+  <BrowserRouter>
+    <MobileProvider>
+      <AppContent />
+    </MobileProvider>
+  </BrowserRouter>
+);
 
 export default App;
